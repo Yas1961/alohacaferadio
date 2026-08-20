@@ -7,200 +7,344 @@
   <title>Aloha Cafe Radio | アロハ・カフェ・ラジオ</title>
 
   <meta name="description"
-        content="Aloha Cafe Radio from Maui, Hawaii. Japanese and English editions of The Deep Dive, plus streaming programs.">
+        content="Aloha Cafe Radio from Maui, Hawaii. Streaming radio and The Deep Dive in Japanese and English.">
 
   <style>
     * {
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
+      min-height: 100%;
+    }
+
+    body {
       font-family: Arial, "Helvetica Neue", "Noto Sans JP", sans-serif;
-      background:
-        linear-gradient(
-          rgba(0, 70, 95, 0.55),
-          rgba(0, 35, 55, 0.70)
-        ),
-        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: white;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 70px 20px 50px;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 5px;
-      letter-spacing: 2px;
-    }
-
-    .japanese-title {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-    }
-
-    .maui {
-      font-size: 1rem;
-      letter-spacing: 2px;
-      margin-bottom: 45px;
-      opacity: 0.9;
-    }
-
-    .card {
-      display: block;
-      text-decoration: none;
       color: #18333d;
-      background: rgba(255, 255, 255, 0.94);
-      margin: 20px auto;
-      padding: 25px 25px;
-      max-width: 650px;
+
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.00) 45%,
+          rgba(0, 0, 0, 0.12) 75%,
+          rgba(0, 0, 0, 0.30) 100%
+        ),
+        url("aloha-background.png");
+
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-color: #d9a65d;
+    }
+
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+
+      padding: 30px;
+    }
+
+
+    /* =========================
+       NOTICE / お知らせ
+       block = 表示
+       none  = 非表示
+       ========================= */
+
+    .notice {
+      display: block;
+
+      width: min(850px, 100%);
+      margin: 0 auto 22px;
+      padding: 14px 22px;
+
+      text-align: center;
+      line-height: 1.5;
+
+      background: rgba(255, 244, 194, 0.95);
+      color: #18333d;
+
       border-radius: 14px;
-      transition: transform 0.2s ease, background 0.2s ease;
+      border: 1px solid rgba(80, 55, 25, 0.25);
+
       box-shadow: 0 6px 20px rgba(0,0,0,0.25);
     }
 
+    .notice strong {
+      font-size: 1.15rem;
+    }
+
+
+    /* =========================
+       3つのジャンプボタン
+       ========================= */
+
+    .buttons {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 135px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 22px 18px;
+
+      text-align: center;
+      text-decoration: none;
+
+      color: #18333d;
+      background: rgba(255, 250, 238, 0.95);
+
+      border-radius: 16px;
+      border: 1px solid rgba(80, 55, 25, 0.18);
+
+      box-shadow: 0 7px 22px rgba(0,0,0,0.28);
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
     .card:hover {
-      transform: translateY(-4px);
-      background: white;
+      transform: translateY(-5px);
+      background: #fffdf7;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.34);
     }
 
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.6rem;
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
     }
 
-    .card p {
-      margin: 4px 0;
-      font-size: 1rem;
-      line-height: 1.5;
+    .icon {
+      font-size: 1.7rem;
+      line-height: 1;
     }
 
-    .small {
-      font-size: 0.9rem;
-      opacity: 0.75;
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
-    .notice {
-  display: block;
-  max-width: 650px;
-  margin: 0 auto 25px;
-  padding: 16px 20px;
-  background: rgba(255, 245, 200, 0.95);
-  color: #18333d;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.20);
-  line-height: 1.5;
-}
+    .card-sub {
+      font-size: 0.95rem;
+      opacity: 0.78;
+    }
 
-.notice strong {
-  font-size: 1.1rem;
-}
+
     footer {
-      margin-top: 50px;
-      font-size: 0.85rem;
-      opacity: 0.8;
+      margin-top: 18px;
+      text-align: center;
+
+      color: white;
+      font-size: 0.82rem;
+
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7);
     }
 
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 2.2rem;
+
+    /* =========================
+       タブレット・スマホ
+       ========================= */
+
+    @media (max-width: 760px) {
+
+      body {
+        background-position: center top;
       }
 
-      .japanese-title {
-        font-size: 1.1rem;
+      .page {
+        justify-content: flex-end;
+        padding: 18px 14px 24px;
       }
 
-      .container {
-        padding-top: 45px;
+      .buttons {
+        grid-template-columns: 1fr;
+        gap: 11px;
       }
 
-      .card h2 {
+      .card {
+        min-height: 82px;
+        padding: 14px 16px;
+      }
+
+      .card-content {
+        gap: 3px;
+      }
+
+      .icon {
         font-size: 1.35rem;
       }
+
+      .card-title {
+        font-size: 1.05rem;
+      }
+
+      .card-sub {
+        font-size: 0.84rem;
+      }
+
+      .notice {
+        padding: 11px 14px;
+        margin-bottom: 13px;
+        font-size: 0.88rem;
+      }
+
+      .notice strong {
+        font-size: 1rem;
+      }
     }
+
+
+    /* かなり小さいスマホ */
+
+    @media (max-width: 420px) {
+
+      .page {
+        padding-top: 280px;
+      }
+
+      .card {
+        min-height: 74px;
+      }
+
+      .card-title {
+        font-size: 1rem;
+      }
+    }
+
   </style>
 </head>
 
+
 <body>
 
-  <div class="container">
-
-    <h1>ALOHA CAFE RADIO</h1>
-    <div class="japanese-title">アロハ・カフェ・ラジオ</div>
-    <div class="maui">MAUI, HAWAII</div>
-<div class="notice">
-  <strong>📻 TEMPORARILY OFF AIR</strong><br>
-  Our internet service is currently unavailable.<br>
-  Streaming will resume as soon as service is restored.<br>
-  Mahalo for your patience.<br><br> 現在、インターネット回線の障害によりライブ配信を一時休止しています。<br>
-復旧し次第、配信を再開します。
-</div>
-
-    <a class="card"
-       href="https://www.youtube.com/@AlohaCafeRadiojapanese"
-       target="_blank">
-
-      <h2>アロハ・カフェ・ラジオ</h2>
-
-      <p>
-        <strong>The Deep Dive 日本語版</strong>
-      </p>
-
-      <p class="small">
-        On Demand
-      </p>
-
-    </a>
+  <main class="page">
 
 
-    <a class="card"
-       href="https://www.youtube.com/@AlohaCafeRadiojapanese/streams"
-       target="_blank">
+    <!--
+      お知らせ欄
+      通常時はCSSの
+      .notice { display: block; }
+      を
+      display: none;
+      に変更
+    -->
 
-      <h2>Aloha Cafe Radio — Streaming</h2>
+    <div class="notice">
 
-      <p>
-        Live & Streaming Programs
-      </p>
+      <strong>📻 TEMPORARILY OFF AIR</strong><br>
 
-      <p class="small">
-        ライブ・ストリーミング
-      </p>
+      Our internet service is currently unavailable.<br>
+      Streaming will resume as soon as service is restored.<br>
+      Mahalo for your patience.<br><br>
 
-    </a>
+      現在、インターネット回線の障害により配信を一時休止しています。<br>
+      復旧し次第、配信を再開します。
+
+    </div>
 
 
-    <a class="card"
-       href="https://www.youtube.com/@AlohaCafeRadioEnglish"
-       target="_blank">
 
-      <h2>Aloha Cafe Radio</h2>
+    <div class="buttons">
 
-      <p>
-        <strong>The Deep Dive — English</strong>
-      </p>
 
-      <p class="small">
-        On Demand
-      </p>
+      <!-- STREAMING -->
 
-    </a>
+      <a class="card"
+         href="https://www.youtube.com/@AlohaCafeRadiojapanese/streams"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <div class="card-content">
+
+          <div class="icon">📻</div>
+
+          <div class="card-title">
+            Aloha Cafe Radio Streaming
+          </div>
+
+        </div>
+
+      </a>
+
+
+
+      <!-- THE DEEP DIVE 日本語 -->
+
+      <a class="card"
+         href="https://www.youtube.com/@AlohaCafeRadiojapanese"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <div class="card-content">
+
+          <div class="icon">🎧</div>
+
+          <div class="card-title">
+            The Deep Dive 日本語
+          </div>
+
+          <div class="card-sub">
+            オンデマンド
+          </div>
+
+        </div>
+
+      </a>
+
+
+
+      <!-- THE DEEP DIVE ENGLISH -->
+
+      <a class="card"
+         href="https://www.youtube.com/@AlohaCafeRadioEnglish"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <div class="card-content">
+
+          <div class="icon">🎧</div>
+
+          <div class="card-title">
+            The Deep Dive English
+          </div>
+
+          <div class="card-sub">
+            On Demand
+          </div>
+
+        </div>
+
+      </a>
+
+
+    </div>
 
 
     <footer>
       Aloha Cafe Radio — Maui, Hawaii
     </footer>
 
-  </div>
+
+  </main>
 
 </body>
 </html>
